@@ -1,1 +1,1 @@
-![](https://raw.githubusercontent.com/wiki/noant/Funcat-configuration/img/file.png)
+![](https://raw.githubusercontent.com/wiki/share-magic-team/Funcat-configuration/img/file.png)
