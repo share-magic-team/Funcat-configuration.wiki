@@ -1,1 +1,1 @@
-Welcome to the Funcat-configuration wiki!
+![](https://raw.githubusercontent.com/wiki/noant/Funcat-configuration/img/file.png)
