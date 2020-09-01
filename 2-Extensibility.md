@@ -1,1 +1,4 @@
----
+It is possible to extend functionality of FuncatConfiguration.<br />
+Interfaces [IDeserializer](https://github.com/share-magic-team/Funcat-configuration/blob/master/FuncatConfiguration.Abstractions/FuncatConfiguration.Abstractions/IDeserializer.cs) and [IStorage](https://github.com/share-magic-team/Funcat-configuration/blob/master/FuncatConfiguration.Abstractions/FuncatConfiguration.Abstractions/IStorage.cs) of [Funcat.Abstractions](https://www.nuget.org/packages/FuncatConfiguration.Abstractions/) package are represents contracts to retrieve data from some abstract storage and deserialize data into class.<br />
+
+[Storage example](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Storage.FileSystem) / [Deserializer example](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Deserializer.Json)
