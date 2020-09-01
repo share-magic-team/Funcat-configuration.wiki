@@ -1,6 +1,6 @@
 Registration example:
 
-`
+```
         public void ConfigureServices(IServiceCollection services)
         {
             var azureBlobsConnectionString = Configuration.GetConnectionString("AzureBlobsConnectionString");
@@ -17,6 +17,6 @@ Registration example:
             services.AddControllers();
         }
     }
-`
+```
 
 ![](https://raw.githubusercontent.com/wiki/share-magic-team/Funcat-configuration/img/file.png)
