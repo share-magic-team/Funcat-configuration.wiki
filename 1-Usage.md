@@ -18,10 +18,6 @@ Azure Blobs / DI registration example ([full project](https://github.com/share-m
         }
 ```
 
-_WithJsonDeserializer()_ - registration of JSON deserializer extension.
-
-_WithAzureBlobsStorage(...)_ - registration of Azure Blobs storage extension.
-
 In this case _SomeServiceConnectionSettings_ and _AnotherServiceConnectionSettings_ are classes mapped on files in azure blobs container _testconfigs_ and directory _production_:
 
 ![](https://raw.githubusercontent.com/wiki/share-magic-team/Funcat-configuration/img/container.png)
