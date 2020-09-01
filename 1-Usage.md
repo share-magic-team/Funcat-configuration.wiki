@@ -61,7 +61,7 @@ It is possible to specify configuration cache functionality and disable DI regis
             var someServiceConfig = configurationManager.GetConfigurationAsync<SomeServiceConnectionSettings>(CancellationToken.None).Result;
 ```
 
-In this case, configuration classes _SomeServiceConnectionSettings_ and _AnotherServiceConnectionSettings_ are mapped on files where executables in subdirectory _ProdConfigurations_:
+In this case, configuration classes _SomeServiceConnectionSettings_ and _AnotherServiceConnectionSettings_ are mapped on files in subdirectory _ProdConfigurations_ of executables directory:
 
 ![](https://raw.githubusercontent.com/wiki/share-magic-team/Funcat-configuration/img/file.png)
 
