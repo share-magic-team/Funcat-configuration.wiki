@@ -1,4 +1,4 @@
-Registration example ([full project](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Examples/FuncatConfiguration.Examples.AzureBlobsStorage)):
+Azure Blobs / DI registration example ([full project](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Examples/FuncatConfiguration.Examples.AzureBlobsStorage)):
 
 ```
         public void ConfigureServices(IServiceCollection services)
