@@ -27,7 +27,7 @@ In this case _SomeServiceConnectionSettings_ and _AnotherServiceConnectionSettin
 It is possible to specify configuration cache functionality and disable DI registration of specific configuration type in _WithConfigurationType_ extension method:
 
 ```
-WithConfigurationType<SomeServiceConnectionSettings>(cacheConfiguration: false, registerInServiceCollection: false) // Register type SomeServiceConnectionSettings and disable cache configuration and disable register in DI container
+WithConfigurationType<SomeServiceConnectionSettings>(cacheConfiguration: false, registerInServiceCollection: false) // Register SomeServiceConnectionSettings type, disable configuration cache and disable registration in DI container
 ```
 
 ![](https://raw.githubusercontent.com/wiki/share-magic-team/Funcat-configuration/img/container.png)
