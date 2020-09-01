@@ -6,7 +6,7 @@ Nuget packages:<br />
 [FuncatConfiguration.Storage.AzureBlobs](https://www.nuget.org/packages/FuncatConfiguration.Storage.AzureBlobs) - Azure Blobs configuration storage extension<br />
 [FuncatConfiguration.Storage.FileSystem](https://www.nuget.org/packages/FuncatConfiguration.Storage.FileSystem) - file system configuration storage extension<br /><br />
 
-Azure Blobs / DI registration example ([full project](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Examples/FuncatConfiguration.Examples.AzureBlobsStorage)):
+**Azure Blobs / DI registration example** ([full project](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Examples/FuncatConfiguration.Examples.AzureBlobsStorage)):
 
 ```
         public void ConfigureServices(IServiceCollection services)
@@ -30,15 +30,23 @@ In this case, _SomeServiceConnectionSettings_ and _AnotherServiceConnectionSetti
 
 ![](https://raw.githubusercontent.com/wiki/share-magic-team/Funcat-configuration/img/container.png)
 
+After registration in DI container configurations are available in services and controllers:
+
+```
+        public TestController(SomeServiceConnectionSettings someServiceConnectionSettings, AnotherServiceConnectionSettings anotherServiceConnectionSettings)
+        {
+            _someServiceConnectionSettings = someServiceConnectionSettings;
+            _anotherServiceConnectionSettings = anotherServiceConnectionSettings;
+        }
+```
 
 It is possible to specify configuration cache functionality and disable DI registration of specific configuration type in _WithConfigurationType_ extension method:
 
 ```
-WithConfigurationType<SomeServiceConnectionSettings>(cacheConfiguration: false, registerInServiceCollection: false) // Register SomeServiceConnectionSettings type, disable configuration cache and disable registration in DI container
+        WithConfigurationType<SomeServiceConnectionSettings>(cacheConfiguration: false, registerInServiceCollection: false) // Register SomeServiceConnectionSettings type, disable configuration cache and disable registration in DI container
 ```
-
-
-File system / Manual configuration retrieval ([full project](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Examples/FuncatConfiguration.Examples.FileSystemStorage))
+<br /><br />
+**File system / Manual configuration retrieval** ([full project](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Examples/FuncatConfiguration.Examples.FileSystemStorage))
 
 ```
             var configurationManager = ConfigurationManagerBuilder
