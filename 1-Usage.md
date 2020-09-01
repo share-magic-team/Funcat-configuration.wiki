@@ -16,7 +16,6 @@ Registration example:
             services.AddConfigurationTypes(configurationManager); // Register types in container (FuncatConfiguration.DI.MicrosoftDependencyInjection package)
             services.AddControllers();
         }
-    }
 ```
 
 ![](https://raw.githubusercontent.com/wiki/share-magic-team/Funcat-configuration/img/file.png)
