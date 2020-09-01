@@ -1,4 +1,4 @@
-Registration example:
+Registration example ([full project](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Examples/FuncatConfiguration.Examples.AzureBlobsStorage)):
 
 ```
         public void ConfigureServices(IServiceCollection services)
@@ -18,8 +18,16 @@ Registration example:
         }
 ```
 
-In this case _SomeServiceConnectionSettings_ and _AnotherServiceConnectionSettings_ classes are mapped on files in azure blobs container _testconfigs_ and directory _production_.
+_WithJsonDeserializer()_ - registration of JSON deserializer extension.
 
+_WithAzureBlobsStorage(...)_ - registration of Azure Blobs storage extension.
 
+In this case _SomeServiceConnectionSettings_ and _AnotherServiceConnectionSettings_ are classes mapped on files in azure blobs container _testconfigs_ and directory _production_.
+
+It is possible to specify configuration cache functionality and disable DI registration of specific configuration type in _WithConfigurationType_ extension method:
+
+```
+WithConfigurationType<SomeServiceConnectionSettings>(cacheConfiguration: false, registerInServiceCollection: false) // Register type SomeServiceConnectionSettings and disable cache configuration and disable register in DI container
+```
 
 ![](https://raw.githubusercontent.com/wiki/share-magic-team/Funcat-configuration/img/container.png)
