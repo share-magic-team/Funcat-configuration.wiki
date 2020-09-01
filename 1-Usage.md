@@ -1,3 +1,11 @@
+Nuget packages:<br />
+[FuncatConfiguration](https://www.nuget.org/packages/FuncatConfiguration) - base package<br />
+[FuncatConfiguration.Abstractions](https://www.nuget.org/packages/FuncatConfiguration.Abstractions) - package with storage and serialization abstractions<br />
+[FuncatConfiguration.Deserializer.Json](https://www.nuget.org/packages/FuncatConfiguration.Deserializer.Json) - json deserializer extension<br />
+[FuncatConfiguration.DI.MicrosoftDependencyInjection](https://www.nuget.org/packages/FuncatConfiguration.DI.MicrosoftDependencyInjection) - Microsoft DI extension to register configuration types in container<br />
+[FuncatConfiguration.Storage.AzureBlobs](https://www.nuget.org/packages/FuncatConfiguration.Storage.AzureBlobs) - Azure Blobs configuration storage extension<br />
+[FuncatConfiguration.Storage.FileSystem](https://www.nuget.org/packages/FuncatConfiguration.Storage.FileSystem) - file system configuration storage extension<br /><br />
+
 Azure Blobs / DI registration example ([full project](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Examples/FuncatConfiguration.Examples.AzureBlobsStorage)):
 
 ```
@@ -30,7 +38,7 @@ WithConfigurationType<SomeServiceConnectionSettings>(cacheConfiguration: false, 
 ```
 
 
-File system / Manual configuration retrieval
+File system / Manual configuration retrieval ([full project](https://github.com/share-magic-team/Funcat-configuration/tree/master/FuncatConfiguration.Examples/FuncatConfiguration.Examples.FileSystemStorage))
 
 ```
             var configurationManager = ConfigurationManagerBuilder
@@ -45,6 +53,15 @@ File system / Manual configuration retrieval
             var someServiceConfig = configurationManager.GetConfigurationAsync<SomeServiceConnectionSettings>(CancellationToken.None).Result;
 ```
 
-In this case, configuration classes _SomeServiceConnectionSettings_ and _AnotherServiceConnectionSettings_ are mapped on files where executables:
+In this case, configuration classes _SomeServiceConnectionSettings_ and _AnotherServiceConnectionSettings_ are mapped on files where executables in subdirectory _ProdConfigurations_:
 
 ![](https://raw.githubusercontent.com/wiki/share-magic-team/Funcat-configuration/img/file.png)
+
+It is possible to get deserialized configuration classes manually, without DI container:
+```
+var someServiceConfig = await configurationManager.GetConfigurationAsync<SomeServiceConnectionSettings>(CancellationToken.None);
+```
+
+
+
+[How to extend](https://github.com/share-magic-team/Funcat-configuration/wiki/2-Extensibility)
