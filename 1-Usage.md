@@ -70,6 +70,17 @@ It is possible to get deserialized configuration classes manually, without DI co
 var someServiceConfig = await configurationManager.GetConfigurationAsync<SomeServiceConnectionSettings>(CancellationToken.None);
 ```
 
+**When configuration type of '*Configuration' naming format is registered without explicitly specified name, then postfix '*Configuration' is removed. In example, json file should be named 'mongoDbConnection.json' and **_not_** 'mongoDbConnectionConfiguration.json'**:
+
+```
+            var configurationManager = ConfigurationManagerBuilder
+                .Create()
+                .WithConfigurationType<MongoDbConnectionConfiguration>() // Register SomeServiceConnectionSettings class as configuration class
+                .WithJsonDeserializer() // Register Json serializer -- any deserializer registration required
+                .WithFileSystemStorage(folder: "ProdConfigurations") // User file system as storage for configurations -- any storage registration required
+                .BuildAsync(CancellationToken.None).Result;
+
+```
 
 
 [How to extend](https://github.com/share-magic-team/Funcat-configuration/wiki/2-Extensibility)
