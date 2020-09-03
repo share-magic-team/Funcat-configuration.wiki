@@ -69,7 +69,7 @@ It is possible to get deserialized configuration classes manually, without DI co
 ```
 var someServiceConfig = await configurationManager.GetConfigurationAsync<SomeServiceConnectionSettings>(CancellationToken.None);
 ```
-
+<br /><br />
 **When configuration type of '*Configuration' naming format is registered without explicitly specified name, then postfix '*Configuration' is removed. In example, json file should be named 'mongoDbConnection.json' and **_not_** 'mongoDbConnectionConfiguration.json'**:
 
 ```
