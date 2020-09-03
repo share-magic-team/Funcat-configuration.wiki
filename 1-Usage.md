@@ -75,9 +75,9 @@ var someServiceConfig = await configurationManager.GetConfigurationAsync<SomeSer
 ```
             var configurationManager = ConfigurationManagerBuilder
                 .Create()
-                .WithConfigurationType<MongoDbConnectionConfiguration>() // Register SomeServiceConnectionSettings class as configuration class
-                .WithJsonDeserializer() // Register Json serializer -- any deserializer registration required
-                .WithFileSystemStorage(folder: "ProdConfigurations") // User file system as storage for configurations -- any storage registration required
+                .WithConfigurationType<MongoDbConnectionConfiguration>() // Automatically mapped to mongoDbConnection.json file
+                .WithJsonDeserializer()
+                .WithFileSystemStorage(folder: "ProdConfigurations")
                 .BuildAsync(CancellationToken.None).Result;
 
 ```
